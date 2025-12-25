@@ -1,0 +1,594 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Career Compass Accelerate - First Year Foundation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@1.34.1/tsparticles.min.js"></script>
+    <style>
+        /* Base Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #0a001f;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+        
+        .menu-toggle {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            cursor: pointer;
+            color: white;
+            background: #1a1a2e;
+            border-radius: 8px;
+            padding: 12px 16px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .sidebar {
+            background-color: #1a1a2e;
+            width: 280px;
+            height: 100vh;
+            position: fixed;
+            left: -280px;
+            transition: 0.3s;
+            padding: 20px;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .main-content {
+            margin-left: 0;
+            padding: 20px;
+            transition: 0.3s;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Progress Bars */
+        .progress-container {
+            background: #2e303a;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #3a3e4a;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #4CAF50;
+            transition: width 0.5s ease;
+        }
+
+        /* Task Items */
+        .task-item {
+            display: grid;
+            grid-template-columns: 50px 1fr 40px;
+            gap: 15px;
+            align-items: center;
+            padding: 15px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            transition: transform 0.2s;
+            position: relative;
+        }
+
+        .task-item:hover {
+            transform: translateX(5px);
+        }
+
+        .task-check {
+            cursor: pointer;
+            position: relative;
+        }
+
+        .unchecked-circle {
+            width: 30px;
+            height: 30px;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .checked-circle {
+            background: #4CAF50;
+            border-color: #4CAF50;
+        }
+
+        .checked-circle::after {
+            content: "✓";
+            color: white;
+            font-size: 18px;
+        }
+
+        .task-info {
+            cursor: help;
+            color: #4CAF50;
+            font-size: 18px;
+        }
+
+        .task-info:hover::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            right: 50px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #1a1a2e;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 5px;
+            white-space: nowrap;
+            font-size: 14px;
+            z-index: 1;
+        }
+
+        /* MCQ Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+        }
+
+        .modal-content {
+            background-color: #1a1a2e;
+            margin: 5% auto;
+            padding: 20px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            color: white;
+            position: relative;
+        }
+
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 10px;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        .question {
+            margin: 15px 0;
+            padding: 15px;
+            border: 1px solid #30475e;
+            border-radius: 5px;
+        }
+
+        .submit-btn {
+            background: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+            display: block;
+            width: 100%;
+        }
+
+        .success-tick {
+            color: #4CAF50;
+            font-size: 40px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        /* Responsive Improvements */
+        @media (max-width: 768px) {
+            .task-item {
+                grid-template-columns: 40px 1fr;
+            }
+            
+            .task-info {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-content {
+                padding: 15px;
+            }
+            
+            .progress-container {
+                margin: 15px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="menu-toggle" onclick="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+    </div>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">Main</div>
+        <div class="sidebar-menu">
+            <a href="dashboard.html" class="menu-item"><i class="fas fa-th-large"></i> Dashboard</a>
+            <a href="roadmap1.1.html" class="menu-item active"><i class="fas fa-map"></i> My Roadmap</a>
+            <a href="calender.html" class="menu-item"><i class="far fa-calendar"></i> Calendar</a>
+            <a href="scoreboard.html" class="menu-item"><i class="fas fa-chart-line"></i> Scoreboard</a>
+            <a href="#" class="menu-item"><i class="fas fa-star"></i> Skill Assessment</a>
+            <a href="#" class="menu-item"><i class="fas fa-project-diagram"></i> Projects</a>
+            <a href="#" class="menu-item"><i class="fas fa-file-alt"></i> Resume Builder</a>
+        </div>
+        <div class="sidebar-section">
+            <div class="sidebar-section-title">Resources</div>
+            <div class="sidebar-menu">
+                <a href="#" class="menu-item"><i class="fas fa-book"></i> Learning Resources</a>
+                <a href="#" class="menu-item"><i class="fas fa-cog"></i> Settings</a>
+            </div>
+        </div>
+    </div>
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="header">
+            <div class="header-title">
+                <div class="page-icon"><i class="fas fa-file-alt"></i></div>
+                <div class="title">Career Compass Accelerate</div>
+            </div>
+            <div class="header-actions">
+                <div class="header-icon"><i class="far fa-bell"></i></div>
+                <div class="header-icon"><i class="fas fa-user"></i></div>
+            </div>
+        </div>
+        <div class="roadmap-header">
+            <h1 class="roadmap-title">First Year Foundation</h1>
+            <p class="roadmap-subtitle">Building Your CS Fundamentals</p>
+        </div>
+        <div class="progress-container">
+            <span class="progress-label">Overall Progress:</span>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 0%;"></div>
+            </div>
+            <span class="progress-value">0%</span>
+        </div>
+        <div class="warning-box">
+            <div class="warning-icon"><i class="fas fa-exclamation-triangle"></i></div>
+            <div class="warning-text">
+                The timeframes in this roadmap are suggestions. Feel free to adjust them based on your learning pace and schedule.
+            </div>
+        </div>
+        <div class="section-intro">
+            Focus on mastering programming basics, understanding core computer science concepts, and developing good study habits.
+        </div>
+        <!-- Programming Fundamentals Section -->
+        <div class="roadmap-section">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Programming Fundamentals</h2>
+                    <p class="section-subtitle">Master the basics of programming and computational thinking</p>
+                </div>
+                <div class="progress-container" style="margin: 0;">
+                    <span class="progress-label">Progress:</span>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 0%;"></div></div>
+                    <span class="progress-value">0%</span>
+                </div>
+            </div>
+            <div class="task-item" data-tooltip="Complete Python or Java basics course">
+                <div class="task-check" onclick="openMCQ(0)">
+                    <span class="unchecked-circle"></span>
+                </div>
+                <div class="task-content">
+                    <h3 class="task-title">Learn a programming language (Python/Java)</h3>
+                    <p class="task-description">Master the syntax and basic concepts of a beginner-friendly programming language</p>
+                    <div class="task-tags">
+                        <span class="task-tag tag-blue">Required</span>
+                        <span class="task-tag tag-purple">Beginner</span>
+                    </div>
+                    <div class="task-duration"><i class="far fa-clock"></i> 4 weeks</div>
+                </div>
+                <div class="task-info" data-tooltip="Includes variables, loops, and functions"><i class="fas fa-info-circle"></i></div>
+            </div>
+            <div class="task-item" data-tooltip="Complete data structures fundamentals">
+                <div class="task-check" onclick="openMCQ(1)">
+                    <span class="unchecked-circle"></span>
+                </div>
+                <div class="task-content">
+                    <h3 class="task-title">Complete basic data structures course</h3>
+                    <p class="task-description">Learn about arrays, lists, stacks, and queues</p>
+                    <div class="task-tags">
+                        <span class="task-tag tag-blue">Required</span>
+                        <span class="task-tag tag-purple">Beginner</span>
+                    </div>
+                    <div class="task-duration"><i class="far fa-clock"></i> 3 weeks</div>
+                </div>
+                <div class="task-info" data-tooltip="Implement basic data structures"><i class="fas fa-info-circle"></i></div>
+            </div>
+            <div class="task-item" data-tooltip="Build a simple project">
+                <div class="task-check" onclick="openMCQ(2)">
+                    <span class="unchecked-circle"></span>
+                </div>
+                <div class="task-content">
+                    <h3 class="task-title">Create a simple project</h3>
+                    <p class="task-description">Build a personal project like a calculator, to-do app, or simple game</p>
+                    <div class="task-tags">
+                        <span class="task-tag tag-blue">Optional</span>
+                        <span class="task-tag tag-purple">Project</span>
+                    </div>
+                    <div class="task-duration"><i class="far fa-clock"></i> 2 weeks</div>
+                </div>
+                <div class="task-info" data-tooltip="Showcase your skills"><i class="fas fa-info-circle"></i></div>
+            </div>
+        </div>
+        <!-- Math & Theory Section -->
+        <div class="roadmap-section">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Math & Theory</h2>
+                    <p class="section-subtitle">Build the mathematical foundation needed for computer science</p>
+                </div>
+                <div class="progress-container" style="margin: 0;">
+                    <span class="progress-label">Progress:</span>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 0%;"></div></div>
+                    <span class="progress-value">0%</span>
+                </div>
+            </div>
+            <div class="task-item" data-tooltip="Complete discrete math course">
+                <div class="task-check" onclick="openMCQ(3)">
+                    <span class="unchecked-circle"></span>
+                </div>
+                <div class="task-content">
+                    <h3 class="task-title">Discrete Mathematics</h3>
+                    <p class="task-description">Focus on logic, set theory, and mathematical reasoning</p>
+                    <div class="task-tags">
+                        <span class="task-tag tag-blue">Required</span>
+                        <span class="task-tag tag-purple">Theory</span>
+                    </div>
+                    <div class="task-duration"><i class="far fa-clock"></i> 6 weeks</div>
+                </div>
+                <div class="task-info" data-tooltip="Essential for algorithm analysis"><i class="fas fa-info-circle"></i></div>
+            </div>
+            <div class="task-item" data-tooltip="Learn linear algebra basics">
+                <div class="task-check" onclick="openMCQ(4)">
+                    <span class="unchecked-circle"></span>
+                </div>
+                <div class="task-content">
+                    <h3 class="task-title">Linear Algebra basics</h3>
+                    <p class="task-description">Learn about vectors, matrices and linear transformations</p>
+                    <div class="task-tags">
+                        <span class="task-tag tag-blue">Optional</span>
+                        <span class="task-tag tag-purple">Theory</span>
+                    </div>
+                    <div class="task-duration"><i class="far fa-clock"></i> 5 weeks</div>
+                </div>
+                <div class="task-info" data-tooltip="Useful for machine learning"><i class="fas fa-info-circle"></i></div>
+            </div>
+        </div>
+        <!-- Personal Development Section -->
+        <div class="roadmap-section">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Personal Development</h2>
+                    <p class="section-subtitle">Develop good study habits and start building your professional network</p>
+                </div>
+                <div class="progress-container" style="margin: 0;">
+                    <span class="progress-label">Progress:</span>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 0%;"></div></div>
+                    <span class="progress-value">0%</span>
+                </div>
+            </div>
+            <div class="task-item" data-tooltip="Join a CS community">
+                <div class="task-check" onclick="openMCQ(5)">
+                    <span class="unchecked-circle"></span>
+                </div>
+                <div class="task-content">
+                    <h3 class="task-title">Join a CS club or community</h3>
+                    <p class="task-description">Connect with peers and grow your network</p>
+                    <div class="task-tags">
+                        <span class="task-tag tag-blue">Optional</span>
+                        <span class="task-tag tag-purple">Networking</span>
+                    </div>
+                    <div class="task-duration"><i class="far fa-clock"></i> Ongoing</div>
+                </div>
+                <div class="task-info" data-tooltip="Attend meetups and events"><i class="fas fa-info-circle"></i></div>
+            </div>
+            <div class="task-item" data-tooltip="Create GitHub account">
+                <div class="task-check" onclick="openMCQ(6)">
+                    <span class="unchecked-circle"></span>
+                </div>
+                <div class="task-content">
+                    <h3 class="task-title">Create a GitHub account</h3>
+                    <p class="task-description">Start building your portfolio and storing your code</p>
+                    <div class="task-tags">
+                        <span class="task-tag tag-blue">Required</span>
+                        <span class="task-tag tag-purple">Portfolio</span>
+                    </div>
+                    <div class="task-duration"><i class="far fa-clock"></i> 1 week</div>
+                </div>
+                <div class="task-info" data-tooltip="Version control practice"><i class="fas fa-info-circle"></i></div>
+            </div>
+            <div class="task-item" data-tooltip="Build LinkedIn profile">
+                <div class="task-check" onclick="openMCQ(7)">
+                    <span class="unchecked-circle"></span>
+                </div>
+                <div class="task-content">
+                    <h3 class="task-title">Create a LinkedIn profile</h3>
+                    <p class="task-description">Build your online presence and professional profile</p>
+                    <div class="task-tags">
+                        <span class="task-tag tag-blue">Required</span>
+                        <span class="task-tag tag-purple">Networking</span>
+                    </div>
+                    <div class="task-duration"><i class="far fa-clock"></i> 1 week</div>
+                </div>
+                <div class="task-info" data-tooltip="Professional networking"><i class="fas fa-info-circle"></i></div>
+            </div>
+        </div>
+        <!-- MCQ Modal -->
+        <div id="mcqModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="document.getElementById('mcqModal').style.display = 'none'">&times;</span>
+                <div id="questionContainer"></div>
+                <button onclick="checkAnswers()" class="submit-btn">Submit Answers</button>
+                <div id="resultMessage"></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Sidebar Toggle
+        function toggleSidebar() {
+            document.querySelector('.sidebar').classList.toggle('active');
+        }
+
+        // MCQ System
+        const programmingQuestions = [
+            {
+                question: "Which of these is NOT a valid Python data type?",
+                options: ["List", "Tuple", "Vector", "Dictionary"],
+                correct: 2
+            },
+            {
+                question: "What is the correct way to declare a variable in Java?",
+                options: ["variableName = 5;", "int variableName = 5;", "Integer variableName = 5;", "Both 2 and 3"],
+                correct: 3
+            },
+            {
+                question: "Which keyword is used for inheritance in Java?",
+                options: ["inherits", "extends", "implements", "super"],
+                correct: 1
+            },
+            {
+                question: "What is the time complexity of a binary search?",
+                options: ["O(n)", "O(log n)", "O(n log n)", "O(1)"],
+                correct: 1
+            },
+            {
+                question: "Which data structure uses LIFO principle?",
+                options: ["Queue", "Stack", "Array", "Linked List"],
+                correct: 1
+            },
+            {
+                question: "What does GitHub primarily do?",
+                options: ["Code hosting", "Database management", "Server hosting", "Design tools"],
+                correct: 0
+            },
+            {
+                question: "Which is a version control system?",
+                options: ["Git", "Docker", "Kubernetes", "Jenkins"],
+                correct: 0
+            },
+            {
+                question: "What's the primary purpose of LinkedIn?",
+                options: ["Social networking", "Professional networking", "Content creation", "E-commerce"],
+                correct: 1
+            }
+        ];
+
+        let currentTask = null;
+
+        function openMCQ(taskNumber) {
+            currentTask = taskNumber;
+            document.getElementById("mcqModal").style.display = "block";
+            loadQuestions();
+        }
+
+        function loadQuestions() {
+            const container = document.getElementById("questionContainer");
+            container.innerHTML = programmingQuestions.map((q, index) => `
+                <div class="question">
+                    <p>${index + 1}. ${q.question}</p>
+                    ${q.options.map((opt, i) => `
+                        <label>
+                            <input type="radio" name="q${index}" value="${i}">
+                            ${opt}
+                        </label><br>
+                    `).join('')}
+                </div>
+            `).join('');
+        }
+
+        function checkAnswers() {
+            let correctCount = 0;
+            const allQuestions = document.querySelectorAll('.question');
+            
+            allQuestions.forEach((question, index) => {
+                const selected = question.querySelector('input:checked');
+                if(selected && parseInt(selected.value) === programmingQuestions[index].correct) {
+                    correctCount++;
+                }
+            });
+            
+            const resultDiv = document.getElementById("resultMessage");
+            
+            if(correctCount === programmingQuestions.length) {
+                resultDiv.innerHTML = `<div class="success-tick">✓</div><p>All answers correct! Task completed!</p>`;
+                updateProgress(currentTask);
+                setTimeout(() => {
+                    document.getElementById("mcqModal").style.display = "none";
+                }, 2000);
+            } else {
+                resultDiv.innerHTML = `❌ You got ${correctCount}/${programmingQuestions.length} correct. Try again!`;
+            }
+        }
+
+        // Progress System
+        function updateProgress(taskNumber) {
+            const progress = JSON.parse(localStorage.getItem('progress')) || {
+                tasks: Array(8).fill(false),
+                overall: 0
+            };
+            
+            progress.tasks[taskNumber] = true;
+            const completed = progress.tasks.filter(Boolean).length;
+            progress.overall = Math.round((completed / 8) * 100);
+            
+            localStorage.setItem('progress', JSON.stringify(progress));
+            updateProgressBars();
+        }
+
+        function updateProgressBars() {
+            const progress = JSON.parse(localStorage.getItem('progress')) || {
+                tasks: Array(8).fill(false),
+                overall: 0
+            };
+            
+            // Update overall progress
+            document.querySelectorAll('.progress-fill').forEach(bar => {
+                bar.style.width = `${progress.overall}%`;
+            });
+            
+            document.querySelectorAll('.progress-value').forEach(span => {
+                span.textContent = `${progress.overall}%`;
+            });
+            
+            // Update individual task checks
+            progress.tasks.forEach((completed, index) => {
+                const checkbox = document.querySelectorAll('.task-check span')[index];
+                if(completed) {
+                    checkbox.classList.add('checked-circle');
+                    checkbox.innerHTML = "✔️";
+                }
+            });
+        }
+
+        // Initialize on load
+        window.onload = function() {
+            updateProgressBars();
+        }
+    </script>
+</body>
+</html>

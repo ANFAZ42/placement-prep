@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Placement Prep helps students ace campus placements with roadmaps, projects, mock tests, and career guidance.">
+    <meta name="keywords" content="placement prep, campus placement, student career, roadmap, projects, mock interviews">
+    <meta name="author" content="AZ Placement Prep">
+    <title>Placement Prep Pro</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@1.37.5/tsparticles.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+   <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #0a001f;
+            color: #ffffff;
+        }
+        #background {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        section {
+            padding: 60px 1px;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(to bottom, #010133, #0a001f);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0px 0px 10px #ffffff;
+        }
+        .header .logo {
+            font-size: 20px;
+            font-weight: 800;
+            font-family: 'Montserrat', sans-serif;
+        }
+	
+	 }
+        .header .logo:hover {
+            text-shadow: 0px 0px 10px #ffffff;
+        }
+        .header nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 800;
+            transition: text-shadow 0.3s ease-in-out;
+        }
+        .header nav a:hover {
+            text-shadow: 0px 0px 10px #ffffff;
+        }
+        .hero {
+            text-align: center;
+            color: #ffffff;
+        }
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #ffffff,#a020f0);
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 40px;
+        }
+        .hero .cta-button {
+            background: linear-gradient(to bottom, #01013d, #0a001f);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.4s;
+            box-shadow: 0px 0px 15px #a020f0;
+        }
+        .hero .cta-button:hover {
+            transform: scale(.1);
+            box-shadow: 0px 0px 25px #ffffff;
+            letter-spacing: 2px;
+        }
+        .divider {
+            height: 40px;
+            background: url('wave.svg') no-repeat center center;
+            background-size: cover;
+        }
+        .features, .why-choose-us {
+            display: flex;
+            justify-content: center;
+            gap: 90px;
+            flex-wrap: wrap;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .feature-box, .choose-box {
+            background: rgba(32, 10, 112, 0.2);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0px 0px 10px #ffffff;
+            backdrop-filter: blur(6px);
+            width: 250px;
+            color: white;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        .feature-box:hover, .choose-box:hover {
+            transform: scale(1.2);
+            box-shadow: 0px 0px 25px #ffffff;
+        }
+        .feature-box i, .choose-box i {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+        .footer {
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(to bottom, #010133, #0a001f);
+        }
+    </style>
+</head>
+<body>
+    <div id="background"></div>
+    
+    <header class="header">
+        <div class="logo">Placement Prep</div>
+        <nav>
+            <a href="contact.html">Contact Us</a>
+            <a href="login.html">Login / Sign Up</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>Your Pathway to Placement Success</h1>
+        <p>Empowering students with the skills and resources they need to ace campus placements.</p>
+        <a href="login.html" class="cta-button">Get Started</a>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="features">
+        <!-- Keep existing feature boxes -->
+        <div class="feature-box">
+            <i class="fas fa-road"></i>
+            <h3>Year-wise Roadmaps</h3>
+            <p>Tailored skill-building plans for each college year.</p>
+        </div>
+        <!-- Other feature boxes... -->
+        <div class="feature-box">
+            <i class="fas fa-road"></i>
+            <h3>AZ CREATION</h3>
+            <p>AZ'S SITE .</p>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="why-choose-us">
+        <!-- Keep existing choose boxes -->
+        <div class="choose-box">
+            <i class="fas fa-user-tie"></i>
+            <h3>Real Mentorship</h3>
+            <p>Learn from industry professionals with real-world experience.</p>
+        </div>
+        <!-- Other choose boxes... -->
+    </section>
+
+    <div class="footer">
+        <p>&copy; 2025 Placement Prep. All rights reserved.</p>
+        <p>
+            <a href="#" style="color:white; margin: 0 10px;"><i class="fab fa-linkedin"></i></a>
+            <a href="#" style="color:white; margin: 0 10px;"><i class="fab fa-twitter"></i></a>
+            <a href="#" style="color:white; margin: 0 10px;"><i class="fab fa-instagram"></i></a>
+        </p>
+        <p>Privacy Policy | Terms of Service | Contact Us</p>
+    </div>
+
+     <script>
+        // Supabase Configuration
+        const SUPABASE_URL = 'https://fjxzdayvdbvyykoaqqbu.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZqeHpkYXl2ZGJ2eXlrb2FxcWJ1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDU2OTIyMzMsImV4cCI6MjA2MTI2ODIzM30.sxQTNxcaX4ByLGgOkd8n0LuxoV3xO7WVm2R-SXOMxJ8';
+        const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        // Particles Background (Same as login.html)
+        tsParticles.load("background", {
+            particles: {
+                number: { value: 100, density: { enable: true, value_area: 800 }},
+                color: { value: "#ffffff" },
+                shape: { type: "circle" },
+                opacity: { value: 0.8, random: true, anim: { enable: true, speed: 0.2 }},
+                size: { value: 3, random: true, anim: { enable: true, speed: 2 }},
+                line_linked: { enable: true, distance: 150, color: "#ffffff", opacity: 0.6 },
+                move: { enable: true, speed: 1.5 }
+            },
+            interactivity: {
+                events: {
+                    onhover: { enable: true, mode: "grab" },
+                    onclick: { enable: true, mode: "push" }
+                }
+            }
+        });
+
+        // Auth State Check
+        supabase.auth.getUser().then(({ data: { user } }) => {
+            if(user) {
+                document.querySelectorAll('.cta-button').forEach(btn => {
+                    btn.href = 'dashboard.html';
+                    btn.textContent = 'Go to Dashboard';
+                });
+            }
+        });
+    </script>
+	<script>
+	tsParticles.load("background", {
+            particles: {
+                number: { value: 100, density: { enable: true, value_area: 800 }},
+                color: { value: "#ffffff" },
+                shape: { type: "circle" },
+                opacity: { value: 0.8, random: true, anim: { enable: true, speed: 0.2 }},
+                size: { value: 3, random: true, anim: { enable: true, speed: 2 }},
+                line_linked: { enable: true, distance: 150, color: "#ffffff", opacity: 0.6 },
+                move: { enable: true, speed: 1.5 }
+            },
+            interactivity: {
+                events: {
+                    onhover: { enable: true, mode: "grab" },
+                    onclick: { enable: true, mode: "push" }
+                }
+            }
+        });
+	</script>
+</body>
+</html>

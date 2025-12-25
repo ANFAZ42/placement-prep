@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sign up for Placement Prep to access roadmaps, projects, and career guidance.">
+    <title>Sign Up - Placement Prep</title>
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@1.37.5/tsparticles.min.js"></script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #0a001f;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+        #background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        #toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #4CAF50;
+            color: #fff;
+            padding: 15px 25px;
+            border-radius: 8px;
+            display: none;
+            z-index: 999;
+            font-weight: 500;
+            animation: fadeInOut 3s forwards;
+        }
+        @keyframes fadeInOut {
+            0% { opacity: 0; transform: translateY(-20px); }
+            10%, 90% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(-20px); }
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(to bottom, #010133, #0a001f);
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0px 0px 10px #ffffff;
+        }
+        .header .logo {
+            font-size: 26px;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .header nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 500;
+            transition: text-shadow 0.3s ease-in-out;
+        }
+        .header nav a:hover {
+            text-shadow: 0px 0px 10px #ffffff;
+        }
+        .signup-container {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(8px);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+        .signup-container h1 {
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+        .signup-container form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .signup-container input,
+        .signup-container select {
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #444;
+            background-color: #1c1c3b;
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+            transition: border 0.3s;
+        }
+        .signup-container input:focus,
+        .signup-container select:focus {
+            border: 1px solid #6c63ff;
+        }
+        .password-container {
+            position: relative;
+        }
+        .password-toggle {
+            position: absolute;
+            top: 50%;
+            right: 12px;
+            transform: translateY(-50%);
+            cursor: pointer;
+        }
+        .signup-btn {
+            margin-top: 10px;
+            padding: 12px;
+            background: #6c63ff;
+            border: none;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .signup-btn:hover {
+            background: #5a52d4;
+        }
+        .login-link {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        .login-link a {
+            color: #6c63ff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+        .footer {
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(to bottom, #010133, #0a001f);
+        }
+        .footer .social-icons a {
+            color: white;
+            margin: 0 10px;
+        }
+    </style>
+</head>
+<body>
+    <div id="background"></div>
+    <div id="toast"></div>
+    <header class="header">
+        <div class="logo">Placement Prep</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+    <div class="signup-container">
+        <h1>Create Your Account</h1>
+        <form id="signup-form">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="password-container">
+                    <input type="password" id="password" name="password" placeholder="Create a strong password" required>
+                    <span class="password-toggle" onclick="togglePassword()">
+                        <i class="fas fa-eye" id="password-icon"></i>
+                    </span>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="year">Academic Year</label>
+                <select id="year" required>
+                    <option value="1">First Year</option>
+                    <option value="2">Second Year</option>
+                    <option value="3">Third Year</option>
+                    <option value="4">Fourth Year</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="specialization">Specialization</label>
+                <select id="specialization" required>
+                    <option value="fullstack">Full Stack Development</option>
+                    <option value="ai">AI/Data Science</option>
+                    <option value="cybersecurity">Cybersecurity</option>
+                    <option value="database">Database Admin</option>
+                </select>
+            </div>
+            <button type="submit" class="signup-btn">Sign Up</button>
+            <div class="login-link">
+                Already have an account? <a href="login.html">Login here</a>
+            </div>
+        </form>
+    </div>
+    <div class="footer">
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+        <p>&copy; 2025 Placement Prep. All rights reserved.</p>
+    </div>
+    <script>
+        // Load particles background
+        document.addEventListener("DOMContentLoaded", function () {
+            tsParticles.load("background", {
+                particles: {
+                    number: { value: 100, density: { enable: true, value_area: 800 }},
+                    color: { value: "#ffffff" },
+                    shape: { type: "triangle" },
+                    opacity: { value: 0.4, random: true, anim: { enable: true, speed: 0.3 }},
+                    size: { value: 8, random: true, anim: { enable: true, speed: 2 }},
+                    line_linked: { enable: true, distance: 150, color: "#ffffff", opacity: 0.4 },
+                    move: { enable: true, speed: 1 }
+                },
+                interactivity: {
+                    events: {
+                        onhover: { enable: true, mode: "grab" },
+                        onclick: { enable: true, mode: "push" }
+                    }
+                }
+            });
+        });
+
+        // Signup logic
+        document.getElementById('signup-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const users = JSON.parse(localStorage.getItem('users')) || [];
+            const newUser = {
+                email: document.getElementById('email').value,
+                password: document.getElementById('password').value,
+                name: document.getElementById('name').value,
+                year: document.getElementById('year').value,
+                specialization: document.getElementById('specialization').value
+            };
+            // Check if user exists
+            if(users.some(u => u.email === newUser.email)) {
+                showToast('Email already registered!', 'error');
+                return;
+            }
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            showToast('Signup successful! Please login.');
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 3000);
+        });
+
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const icon = document.getElementById('password-icon');
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.style.backgroundColor = type === 'error' ? '#ff4444' : '#4CAF50';
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

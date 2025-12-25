@@ -1,0 +1,459 @@
+/* ================= Root Variables ================= */
+:root {
+    --sidebar-bg: #1c1f26;
+    --main-bg: #1a1d24;
+    --text-light: #ffffff;
+    --text-muted: #8a8d91;
+    --blue-btn: #313c52;
+    --purple-btn: #3d2946;
+    --progress-blue: #3e7bca;
+    --progress-bg: #2a2c35;
+    --card-bg: #24272f;
+    --warning-bg: rgba(255, 193, 7, 0.1);
+    --warning-border: rgba(255, 193, 7, 0.3);
+    --icon-color: #61656c;
+}
+
+/* ================= Reset & Base ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    background-color: var(--main-bg);
+    color: var(--text-light);
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* ================= Sidebar ================= */
+.sidebar {
+    width: 180px;
+    flex-shrink: 0; /* ✅ Prevents sidebar from shrinking in flex layout */
+    background-color: var(--sidebar-bg);
+    height: 100vh;
+    padding: 15px 0;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    overflow-y: auto;
+}
+
+.sidebar-header {
+    padding: 0 15px 15px;
+    font-weight: bold;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    padding: 15px 0;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 15px;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: background-color 0.2s;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.menu-item.active,
+.menu-item:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--text-light);
+}
+
+.menu-item i {
+    margin-right: 10px;
+    font-size: 14px;
+}
+
+.sidebar-section {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.sidebar-section-title {
+    padding: 0 15px 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* ================= Main Content ================= */
+.main-content {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    height: 100vh;
+   
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.header-title {
+    display: flex;
+    align-items: center;
+}
+
+.page-icon {
+    margin-right: 10px;
+    color: var(--text-muted);
+}
+
+.title {
+    font-size: 16px;
+    color: var(--text-muted);
+}
+
+.header-actions {
+    display: flex;
+}
+
+.header-icon {
+    margin-left: 15px;
+    color: var(--icon-color);
+    cursor: pointer;
+}
+
+.roadmap-header {
+    margin-bottom: 15px;
+}
+
+.roadmap-title {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.roadmap-subtitle {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+/* ================= Progress ================= */
+.progress-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 20px 0;
+}
+
+.progress-label {
+    font-size: 14px;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 6px;
+    background-color: var(--progress-bg);
+    border-radius: 3px;
+    margin: 0 15px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: var(--progress-blue);
+}
+
+.progress-value {
+    font-size: 14px;
+}
+
+/* ================= Warning Box ================= */
+.warning-box {
+    background-color: var(--warning-bg);
+    border: 1px solid var(--warning-border);
+    border-radius: 5px;
+    padding: 10px 15px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+}
+
+.warning-icon {
+    color: #ffc107;
+    margin-right: 10px;
+}
+
+.warning-text {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.section-intro {
+    margin-bottom: 20px;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+/* ================= Roadmap Section ================= */
+.roadmap-section {
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.section-subtitle {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+/* ================= Task Items ================= */
+.task-item {
+    display: flex;
+    margin: 25px 0;
+    position: relative;
+}
+
+.task-check {
+    margin-right: 15px;
+    color: #3e7bca;
+    min-width: 20px;
+}
+
+.task-content {
+    flex: 1;
+}
+
+.task-title {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.task-description {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.task-tags {
+    display: flex;
+    margin-bottom: 10px;
+}
+
+.task-tag {
+    padding: 3px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    margin-right: 8px;
+}
+
+.tag-blue {
+    background-color: var(--blue-btn);
+    color: var(--text-light);
+}
+
+.tag-purple {
+    background-color: var(--purple-btn);
+    color: var(--text-light);
+}
+
+.task-duration {
+    display: flex;
+    align-items: center;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.task-duration i {
+    margin-right: 5px;
+}
+
+.task-info {
+    position: absolute;
+    right: 0;
+    top: 0;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.unchecked-circle {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid var(--text-muted);
+    display: inline-block;
+}
+
+.task-item.completed {
+  opacity: 0.8;
+}
+
+.task-check.flash {
+  animation: flash-check 0.3s ease;
+}
+
+@keyframes flash-check {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+/* ================= Responsive ================= */
+
+/* ======= Sidebar Toggle & Responsive Layout ======= */
+@media (max-width: 1024px) {
+  .sidebar {
+    width: 200px;
+  }
+  .main-content {
+    margin-left: 200px;
+    padding: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    flex-direction: column;
+    height: auto;
+    overflow: visible;
+  }
+
+  .sidebar {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    width: 200px;
+    height: 100vh;
+    padding: 20px;
+    flex-direction: column;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    overflow-y: auto;
+  }
+
+  .sidebar.active {
+    display: flex;
+  }
+
+  .main-content {
+    margin-left: 0;
+    padding: 15px;
+  }
+
+  .menu-toggle {
+    display: block;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--text-light);
+    margin-right: 15px;
+  }
+
+  .section-title {
+    font-size: 18px;
+  }
+
+  .task-title {
+    font-size: 15px;
+  }
+
+  .task-description,
+  .progress-label,
+  .progress-value {
+    font-size: 13px;
+  }
+
+  .progress-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .header-title {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .header-actions {
+    justify-content: flex-end;
+    width: 100%;
+  }
+
+  .card {
+    padding: 15px;
+  }
+
+/* ======= Inspired Visual Enhancements from 1st_year.html ======= */
+
+/* Particle Background Layer */
+#background {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    top: 0;
+    left: 0;
+}
+
+/* Stylish Font */
+body {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Animated Stat Cards Hover (like 1st year’s .box) */
+.stats-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.stats-card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 6px 20px rgba(255, 255, 255, 0.1);
+}
+
+/* Section Title Enhancement */
+.section-title {
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(to right, #ffffff, #aaaaaa);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+.checked-circle {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: #4caf50;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 12px;
+}
